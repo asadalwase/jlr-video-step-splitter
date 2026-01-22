@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Video Step Splitter MVP</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+    <div class="container">
+        <!-- Language Toggle -->
+        <div class="language-toggle">
+            <button id="englishBtn" class="lang-btn active" data-lang="en">English</button>
+            <button id="hindiBtn" class="lang-btn" data-lang="hi">हिंदी</button>
+            <button id="marathiBtn" class="lang-btn" data-lang="mr">मराठी</button>
+        </div>
+
+        <h1 data-translate="title">Keyword-Based Instructional Video Step Splitter</h1>
+        <p data-translate="subtitle">Upload a video to automatically detect steps and generate captions.</p>
+
+        <div class="upload-section">
+            <input type="file" id="videoFile" accept="video/*">
+            <button id="processBtn" data-translate="processBtn">Process Video</button>
+        </div>
+
+        <div id="loading" style="display: none;" data-translate="loading">Processing... This may take a few minutes.</div>
+
+        <div id="results" style="display: none;">
+            <!-- Video Section - Centered at top -->
+            <div class="video-section">
+                <video id="videoPlayer" controls>
+                    <track id="captionTrack" kind="subtitles" srclang="en" label="English">
+                </video>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs-container">
+                <button class="tab-btn active" data-tab="steps" data-translate="stepsTitle">Steps</button>
+                <button class="tab-btn" data-tab="transcript" data-translate="transcriptTitle">Transcript</button>
+            </div>
+
+            <!-- Main Content Area with Sidebar -->
+            <div class="content-wrapper">
+                <!-- Left Sidebar: Steps List -->
+                <aside class="sidebar">
+                    <ul id="stepsList" class="sidebar-nav"></ul>
+                </aside>
+
+                <!-- Right Content: Steps Details or Transcript -->
+                <main class="main-content">
+                    <!-- Steps Details Tab -->
+                    <div id="stepsContent" class="tab-content active">
+                        <div id="stepDetails" class="step-detail-view">
+                            <p style="color: #999; text-align: center; padding: 40px;">Select a step to see details</p>
+                        </div>
+                    </div>
+
+                    <!-- Transcript Tab -->
+                    <div id="transcriptContent" class="tab-content">
+                        <h2 data-translate="transcriptTitle">Full Transcript</h2>
+                        <div id="transcript"></div>
+                    </div>
+                </main>
+            </div>
+
+            <!-- Video Segments Section -->
+            <div class="segments-section">
+                <h2 data-translate="segmentsTitle">Video Segments</h2>
+                <div id="segmentsList"></div>
+            </div>
+
+            <!-- Q&A Section -->
+            <div class="qa-section">
+                <h2 data-translate="qaTitle">Ask Questions About the Transcript</h2>
+                <div id="chatContainer">
+                    <div id="chatMessages"></div>
+                    <div id="chatInputContainer">
+                        <input type="text" id="questionInput" data-translate-placeholder="questionPlaceholder" placeholder="Ask a question about the video transcript...">
+                        <button id="askBtn" data-translate="askBtn">Ask</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
